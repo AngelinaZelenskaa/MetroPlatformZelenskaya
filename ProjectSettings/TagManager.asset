@@ -2,7 +2,7 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!78 &1
 TagManager:
-  serializedVersion: 2
+  serializedVersion: 3
   tags: []
   layers:
   - Default
@@ -12,8 +12,8 @@ TagManager:
   - Water
   - UI
   - 
-  - 
-  - 
+  - interactive
+  - static
   - 
   - 
   - 
@@ -41,3 +41,21 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Background
+    uniqueID: 2000507105
+    locked: 0
+  - name: Middle
+    uniqueID: 3176678353
+    locked: 0
+  - name: Foreground
+    uniqueID: 489031735
+    locked: 0
+  - name: Char_Inter
+    uniqueID: 2498518053
+    locked: 0
+  - name: Spells
+    uniqueID: 622869375
+    locked: 0
+  m_RenderingLayers:
+  - Default
+  m_MigratedRenderPipelines: []
