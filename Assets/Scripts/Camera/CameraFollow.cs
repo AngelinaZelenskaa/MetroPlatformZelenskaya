@@ -1,7 +1,6 @@
 using UnityEngine;
 
 namespace MetroPlatformZelenskaya {
-    /// <summary>Плавная камера, следящая за игроком. Камера НЕ должна быть дочерним объектом игрока.</summary>
     public class CameraFollow : MonoBehaviour {
         [SerializeField] private Transform _target;
         [SerializeField] private Vector3 _offset = new Vector3(0f, 0.56f, -10f);

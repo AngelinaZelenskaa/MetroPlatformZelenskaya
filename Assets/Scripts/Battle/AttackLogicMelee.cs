@@ -19,12 +19,10 @@
                 Vector2 castDir = collider.transform.TransformDirection(Vector2.right);
                 List<RaycastHit2D> raycastHits = new List<RaycastHit2D>();
 
-                // Используем объявленный _contactFilter
                 collider.Cast(castDir, contactFilter, raycastHits, distance);
 
                 foreach (var hit in raycastHits) {
                     Debug.Log($"PlayerAttack.Attack hit: {hit.transform.name}");
-                    // Используем hit.collider.TryGetComponent вместо hit.transform.TryGetComponent (надежнее)
                     if (hit.collider.TryGetComponent<IDamageable>(out IDamageable dmgTarget)) {
                         dmgTarget.ReceiveDamage(Damage);
                     }

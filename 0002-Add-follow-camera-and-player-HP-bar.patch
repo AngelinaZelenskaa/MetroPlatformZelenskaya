@@ -1,0 +1,380 @@
+From cf26a57ee54a4a441c70713e073a8ccedfa65836 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 9 Dec 2026 14:10:25 +0000
+Subject: [PATCH 2/2] Add follow camera and player HP bar
+
+- CameraFollow: smooth follow, camera detached from Player in the scene
+- PlayerHealth (IDamageable, Heal, Died event, scene restart) and HealthBarUI (runtime-built HUD)
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01JycUJZ5Di136PmaDfL9ydV
+---
+ Assets/Scenes/Player.unity                 | 54 ++++++++++++++++-
+ Assets/Scripts/Camera.meta                 |  8 +++
+ Assets/Scripts/Camera/CameraFollow.cs      | 25 ++++++++
+ Assets/Scripts/Camera/CameraFollow.cs.meta | 11 ++++
+ Assets/Scripts/Player/PlayerHealth.cs      | 56 ++++++++++++++++++
+ Assets/Scripts/Player/PlayerHealth.cs.meta | 11 ++++
+ Assets/Scripts/UI.meta                     |  8 +++
+ Assets/Scripts/UI/HealthBarUI.cs           | 69 ++++++++++++++++++++++
+ Assets/Scripts/UI/HealthBarUI.cs.meta      | 11 ++++
+ 9 files changed, 250 insertions(+), 3 deletions(-)
+ create mode 100644 Assets/Scripts/Camera.meta
+ create mode 100644 Assets/Scripts/Camera/CameraFollow.cs
+ create mode 100644 Assets/Scripts/Camera/CameraFollow.cs.meta
+ create mode 100644 Assets/Scripts/Player/PlayerHealth.cs
+ create mode 100644 Assets/Scripts/Player/PlayerHealth.cs.meta
+ create mode 100644 Assets/Scripts/UI.meta
+ create mode 100644 Assets/Scripts/UI/HealthBarUI.cs
+ create mode 100644 Assets/Scripts/UI/HealthBarUI.cs.meta
+
+diff --git a/Assets/Scenes/Player.unity b/Assets/Scenes/Player.unity
+index babcb4a..0cb7b11 100644
+--- a/Assets/Scenes/Player.unity
++++ b/Assets/Scenes/Player.unity
+@@ -2414,6 +2414,8 @@ GameObject:
+   - component: {fileID: 243844890}
+   - component: {fileID: 243844887}
+   - component: {fileID: 243844894}
++  - component: {fileID: 900000002}
++  - component: {fileID: 900000003}
+   m_Layer: 0
+   m_Name: Player
+   m_TagString: Untagged
+@@ -2561,7 +2563,6 @@ Transform:
+   m_Children:
+   - {fileID: 705022579}
+   - {fileID: 952072171}
+-  - {fileID: 519420032}
+   - {fileID: 1142171514}
+   m_Father: {fileID: 0}
+   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+@@ -2734,6 +2735,7 @@ GameObject:
+   - component: {fileID: 519420031}
+   - component: {fileID: 519420029}
+   - component: {fileID: 519420030}
++  - component: {fileID: 900000001}
+   m_Layer: 0
+   m_Name: Main Camera
+   m_TagString: MainCamera
+@@ -2853,11 +2855,11 @@ Transform:
+   m_GameObject: {fileID: 519420028}
+   serializedVersion: 2
+   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+-  m_LocalPosition: {x: 0.09, y: 0.56, z: -10}
++  m_LocalPosition: {x: -3.387, y: 0.377, z: -10}
+   m_LocalScale: {x: 1, y: 1, z: 1}
+   m_ConstrainProportionsScale: 0
+   m_Children: []
+-  m_Father: {fileID: 243844893}
++  m_Father: {fileID: 0}
+   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+ --- !u!1 &619394800
+ GameObject:
+@@ -6891,10 +6893,56 @@ PrefabInstance:
+     m_AddedGameObjects: []
+     m_AddedComponents: []
+   m_SourcePrefab: {fileID: 100100000, guid: 76693567e59ffc04da896d03f2aa2f49, type: 3}
++--- !u!114 &900000001
++MonoBehaviour:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 519420028}
++  m_Enabled: 1
++  m_EditorHideFlags: 0
++  m_Script: {fileID: 11500000, guid: 8fb059f113054bb6b3572bf980316285, type: 3}
++  m_Name: 
++  m_EditorClassIdentifier: Assembly-CSharp::MetroPlatformZelenskaya.CameraFollow
++  _target: {fileID: 0}
++  _offset: {x: 0, y: 0.56, z: -10}
++  _smoothTime: 0.15
++--- !u!114 &900000002
++MonoBehaviour:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 243844886}
++  m_Enabled: 1
++  m_EditorHideFlags: 0
++  m_Script: {fileID: 11500000, guid: ef1530a49a55469b9933576332f7c303, type: 3}
++  m_Name: 
++  m_EditorClassIdentifier: Assembly-CSharp::MetroPlatformZelenskaya.PlayerHealth
++  _maxHealth: 100
++  _currentHealth: 0
++  _restartDelay: 1.5
++--- !u!114 &900000003
++MonoBehaviour:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 243844886}
++  m_Enabled: 1
++  m_EditorHideFlags: 0
++  m_Script: {fileID: 11500000, guid: d5cb4061bc1d476babe9ccdf4bb86504, type: 3}
++  m_Name: 
++  m_EditorClassIdentifier: Assembly-CSharp::MetroPlatformZelenskaya.HealthBarUI
++  _health: {fileID: 900000002}
++  _size: {x: 260, y: 28}
++  _margin: {x: 20, y: 20}
+ --- !u!1660057539 &9223372036854775807
+ SceneRoots:
+   m_ObjectHideFlags: 0
+   m_Roots:
++  - {fileID: 519420032}
+   - {fileID: 619394802}
+   - {fileID: 1796262568}
+   - {fileID: 243844893}
+diff --git a/Assets/Scripts/Camera.meta b/Assets/Scripts/Camera.meta
+new file mode 100644
+index 0000000..eefddb9
+--- /dev/null
++++ b/Assets/Scripts/Camera.meta
+@@ -0,0 +1,8 @@
++fileFormatVersion: 2
++guid: 245231c1ebbc4ea888495c10fb30222d
++folderAsset: yes
++DefaultImporter:
++  externalObjects: {}
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/Scripts/Camera/CameraFollow.cs b/Assets/Scripts/Camera/CameraFollow.cs
+new file mode 100644
+index 0000000..a8a2de1
+--- /dev/null
++++ b/Assets/Scripts/Camera/CameraFollow.cs
+@@ -0,0 +1,25 @@
++using UnityEngine;
++
++namespace MetroPlatformZelenskaya {
++    /// <summary>Плавная камера, следящая за игроком. Камера НЕ должна быть дочерним объектом игрока.</summary>
++    public class CameraFollow : MonoBehaviour {
++        [SerializeField] private Transform _target;
++        [SerializeField] private Vector3 _offset = new Vector3(0f, 0.56f, -10f);
++        [SerializeField] private float _smoothTime = 0.15f;
++
++        private Vector3 _velocity;
++
++        private void Start() {
++            if (_target == null) {
++                var player = FindFirstObjectByType<PlayerMovement>();
++                if (player != null) _target = player.transform;
++            }
++            if (_target != null) transform.position = _target.position + _offset;
++        }
++
++        private void LateUpdate() {
++            if (_target == null) return;
++            transform.position = Vector3.SmoothDamp(transform.position, _target.position + _offset, ref _velocity, _smoothTime);
++        }
++    }
++}
+diff --git a/Assets/Scripts/Camera/CameraFollow.cs.meta b/Assets/Scripts/Camera/CameraFollow.cs.meta
+new file mode 100644
+index 0000000..428e3df
+--- /dev/null
++++ b/Assets/Scripts/Camera/CameraFollow.cs.meta
+@@ -0,0 +1,11 @@
++fileFormatVersion: 2
++guid: 8fb059f113054bb6b3572bf980316285
++MonoImporter:
++  externalObjects: {}
++  serializedVersion: 2
++  defaultReferences: []
++  executionOrder: 0
++  icon: {instanceID: 0}
++  userData: 
++  assetBundleName: 
++  assetBundleNameAndExtension: 
+diff --git a/Assets/Scripts/Player/PlayerHealth.cs b/Assets/Scripts/Player/PlayerHealth.cs
+new file mode 100644
+index 0000000..3e6206e
+--- /dev/null
++++ b/Assets/Scripts/Player/PlayerHealth.cs
+@@ -0,0 +1,56 @@
++using System;
++using UnityEngine;
++using UnityEngine.SceneManagement;
++
++namespace MetroPlatformZelenskaya {
++    public class PlayerHealth : MonoBehaviour, IDamageable {
++        [SerializeField] private float _maxHealth = 100f;
++        [SerializeField] private float _currentHealth;
++        [Tooltip("Перезапуск сцены через N секунд после смерти. 0 = не перезапускать")]
++        [SerializeField] private float _restartDelay = 1.5f;
++
++        public float MaxHealth => _maxHealth;
++        public float CurrentHealth => _currentHealth;
++        public bool IsDead { get; private set; }
++
++        /// <summary>(текущее, максимальное)</summary>
++        public event Action<float, float> HealthChanged;
++        public event Action Died;
++
++        private void Awake() {
++            _currentHealth = _maxHealth;
++        }
++
++        private void Start() {
++            HealthChanged?.Invoke(_currentHealth, _maxHealth);
++        }
++
++        public void ReceiveDamage(float damage) {
++            if (IsDead || damage <= 0f) return;
++            SetHealth(_currentHealth - damage);
++            if (_currentHealth <= 0f) Die();
++        }
++
++        public void Heal(float amount) {
++            if (IsDead || amount <= 0f) return;
++            SetHealth(_currentHealth + amount);
++        }
++
++        private void SetHealth(float value) {
++            _currentHealth = Mathf.Clamp(value, 0f, _maxHealth);
++            HealthChanged?.Invoke(_currentHealth, _maxHealth);
++        }
++
++        private void Die() {
++            IsDead = true;
++            Died?.Invoke();
++            if (TryGetComponent<PlayerMovement>(out var movement)) movement.enabled = false;
++            if (TryGetComponent<PlayerAttack>(out var attack)) attack.enabled = false;
++            if (_restartDelay > 0f) Invoke(nameof(Restart), _restartDelay);
++        }
++
++        private void Restart() {
++            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
++        }
++    }
++}
+diff --git a/Assets/Scripts/Player/PlayerHealth.cs.meta b/Assets/Scripts/Player/PlayerHealth.cs.meta
+new file mode 100644
+index 0000000..64e8bea
+--- /dev/null
++++ b/Assets/Scripts/Player/PlayerHealth.cs.meta
+@@ -0,0 +1,11 @@
++fileFormatVersion: 2
++guid: ef1530a49a55469b9933576332f7c303
++MonoImporter:
++  externalObjects: {}
++  serializedVersion: 2
++  defaultReferences: []
++  executionOrder: 0
++  icon: {instanceID: 0}
++  userData: 
++  assetBundleName: 
++  assetBundleNameAndExtension: 
+diff --git a/Assets/Scripts/UI.meta b/Assets/Scripts/UI.meta
+new file mode 100644
+index 0000000..228a0ed
+--- /dev/null
++++ b/Assets/Scripts/UI.meta
+@@ -0,0 +1,8 @@
++fileFormatVersion: 2
++guid: 38a5a9760e7a44e9883285a34139d28c
++folderAsset: yes
++DefaultImporter:
++  externalObjects: {}
++  userData: 
++  assetBundleName: 
++  assetBundleVariant: 
+diff --git a/Assets/Scripts/UI/HealthBarUI.cs b/Assets/Scripts/UI/HealthBarUI.cs
+new file mode 100644
+index 0000000..79370ba
+--- /dev/null
++++ b/Assets/Scripts/UI/HealthBarUI.cs
+@@ -0,0 +1,69 @@
++using UnityEngine;
++using UnityEngine.UI;
++
++namespace MetroPlatformZelenskaya {
++    /// <summary>Полоска HP в левом верхнем углу. Canvas создаётся сам, в сцене ничего настраивать не нужно.</summary>
++    public class HealthBarUI : MonoBehaviour {
++        [SerializeField] private PlayerHealth _health;
++        [SerializeField] private Vector2 _size = new Vector2(260f, 28f);
++        [SerializeField] private Vector2 _margin = new Vector2(20f, 20f);
++
++        private Image _fill;
++
++        private void Awake() {
++            if (_health == null) _health = GetComponent<PlayerHealth>();
++            BuildUI();
++        }
++
++        private void OnEnable() {
++            if (_health != null) _health.HealthChanged += OnHealthChanged;
++        }
++
++        private void OnDisable() {
++            if (_health != null) _health.HealthChanged -= OnHealthChanged;
++        }
++
++        private void Start() {
++            if (_health != null) OnHealthChanged(_health.CurrentHealth, _health.MaxHealth);
++        }
++
++        private void OnHealthChanged(float current, float max) {
++            if (_fill == null) return;
++            float t = max > 0f ? current / max : 0f;
++            _fill.rectTransform.anchorMax = new Vector2(t, 1f);
++            _fill.color = Color.Lerp(new Color(0.85f, 0.15f, 0.15f), new Color(0.25f, 0.8f, 0.3f), t);
++        }
++
++        private void BuildUI() {
++            var canvasGo = new GameObject("HealthBarCanvas", typeof(Canvas), typeof(CanvasScaler));
++            canvasGo.transform.SetParent(transform, false);
++            var canvas = canvasGo.GetComponent<Canvas>();
++            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
++            canvas.sortingOrder = 100;
++            var scaler = canvasGo.GetComponent<CanvasScaler>();
++            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
++            scaler.referenceResolution = new Vector2(1920f, 1080f);
++
++            var bg = CreateImage("Background", canvasGo.transform, new Color(0f, 0f, 0f, 0.6f));
++            var bgRect = bg.rectTransform;
++            bgRect.anchorMin = bgRect.anchorMax = bgRect.pivot = new Vector2(0f, 1f);
++            bgRect.sizeDelta = _size;
++            bgRect.anchoredPosition = new Vector2(_margin.x, -_margin.y);
++
++            _fill = CreateImage("Fill", bg.transform, Color.green);
++            var fillRect = _fill.rectTransform;
++            fillRect.anchorMin = new Vector2(0f, 0f);
++            fillRect.anchorMax = new Vector2(1f, 1f);
++            fillRect.offsetMin = new Vector2(3f, 3f);
++            fillRect.offsetMax = new Vector2(-3f, -3f);
++        }
++
++        private static Image CreateImage(string name, Transform parent, Color color) {
++            var go = new GameObject(name, typeof(RectTransform), typeof(Image));
++            go.transform.SetParent(parent, false);
++            var img = go.GetComponent<Image>();
++            img.color = color;
++            return img;
++        }
++    }
++}
+diff --git a/Assets/Scripts/UI/HealthBarUI.cs.meta b/Assets/Scripts/UI/HealthBarUI.cs.meta
+new file mode 100644
+index 0000000..235bfdd
+--- /dev/null
++++ b/Assets/Scripts/UI/HealthBarUI.cs.meta
+@@ -0,0 +1,11 @@
++fileFormatVersion: 2
++guid: d5cb4061bc1d476babe9ccdf4bb86504
++MonoImporter:
++  externalObjects: {}
++  serializedVersion: 2
++  defaultReferences: []
++  executionOrder: 0
++  icon: {instanceID: 0}
++  userData: 
++  assetBundleName: 
++  assetBundleNameAndExtension: 
+-- 
+2.43.0
+

@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine;
 using UnityEngine.SceneManagement;
 
 namespace MetroPlatformZelenskaya {
@@ -11,9 +12,9 @@ namespace MetroPlatformZelenskaya {
 
         public float MaxHealth => _maxHealth;
         public float CurrentHealth => _currentHealth;
+        public float CurrentHealthPercent => _currentHealth / MaxHealth;
         public bool IsDead { get; private set; }
 
-        /// <summary>(текущее, максимальное)</summary>
         public event Action<float, float> HealthChanged;
         public event Action Died;
 
@@ -29,6 +30,7 @@ namespace MetroPlatformZelenskaya {
             if (IsDead || damage <= 0f) return;
             SetHealth(_currentHealth - damage);
             if (_currentHealth <= 0f) Die();
+
         }
 
         public void Heal(float amount) {

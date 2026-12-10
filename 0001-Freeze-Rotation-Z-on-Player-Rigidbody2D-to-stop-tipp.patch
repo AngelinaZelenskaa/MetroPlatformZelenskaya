@@ -1,0 +1,28 @@
+From 5020531c35855c57b774d3a0f7b46117cbdc6a1a Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 9 Dec 2026 14:08:44 +0000
+Subject: [PATCH 1/2] Freeze Rotation Z on Player Rigidbody2D to stop tipping
+ on slopes
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01JycUJZ5Di136PmaDfL9ydV
+---
+ Assets/Scenes/Player.unity | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/Assets/Scenes/Player.unity b/Assets/Scenes/Player.unity
+index 19a7fb7..babcb4a 100644
+--- a/Assets/Scenes/Player.unity
++++ b/Assets/Scenes/Player.unity
+@@ -2499,7 +2499,7 @@ Rigidbody2D:
+   m_Interpolate: 0
+   m_SleepingMode: 1
+   m_CollisionDetection: 0
+-  m_Constraints: 0
++  m_Constraints: 4
+ --- !u!61 &243844891
+ BoxCollider2D:
+   m_ObjectHideFlags: 0
+-- 
+2.43.0
+

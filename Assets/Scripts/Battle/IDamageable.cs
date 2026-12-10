@@ -5,3 +5,7 @@ namespace MetroPlatformZelenskaya {
         void ReceiveDamage(float damage);
     }
 }
+
+
+
+//события, 

@@ -29,11 +29,8 @@ namespace MetroPlatformZelenskaya {
 
             _contactFilter.useTriggers = true;
             
-            // Проверка, чтобы не было ошибок, если забыли назначить в инспекторе
-            if (_attackLogicMelee == null)
-                Debug.LogError("КРИТИЧЕСКАЯ ОШИБКА: Attack Logic Melee не назначен в инспекторе на объекте Player!");
-            if (_animator == null)
-                Debug.LogError("КРИТИЧЕСКАЯ ОШИБКА: Animator не найден!");
+            // if (_attackLogicMelee == null)
+            // if (_animator == null)
         }
 
         private void Update() {
@@ -43,7 +40,6 @@ namespace MetroPlatformZelenskaya {
             }
         }
 
-        // Этот метод должен вызываться через Animation Event из анимации удара
         public void Attack() {
             if (_attackLogicMelee != null)
                 _attackLogicMelee.Attack(_collider, _contactFilter, _distance);

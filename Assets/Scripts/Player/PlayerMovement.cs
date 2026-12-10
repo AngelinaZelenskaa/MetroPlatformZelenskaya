@@ -106,10 +106,7 @@ namespace MetroPlatformZelenskaya {
                 _moveVertical = FixedFall();
                 _rb.linearVelocity = new Vector2(_moveHorizontal, _rb.linearVelocity.y + _moveVertical);
             }
-            else {
-                // Когда таймеры не работают — меняем только X, Y отдаем гравитации
-                
-            }
+
 
             ChangeTimersState();            
 
@@ -123,10 +120,10 @@ namespace MetroPlatformZelenskaya {
         private void Flip(float inputAxisX) {
             if (inputAxisX != 0) {
                 if (inputAxisX > 0) {
-                    _visuals.localEulerAngles = Vector3.zero;
+                    transform.localEulerAngles = Vector3.zero;
                 }
                 else {
-                    _visuals.localEulerAngles = new Vector3(0, -180, 0);
+                    transform.localEulerAngles = new Vector3(0, -180, 0);
                 }
             }
         }
